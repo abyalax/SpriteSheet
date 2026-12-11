@@ -1,0 +1,21 @@
+# Replay with:  uv run spritesheet --script examples/phase1_walkthrough.txt
+# Everything is written to data/processed/ (ignored by git).
+
+sheet load assets/Idle.jpeg
+sheet load assets/Talking.jpeg
+
+# JPEG has no transparency, so key the green screen out of both sheets
+sheet use Idle
+sheet key
+sheet use Talking
+sheet key
+
+slice grid --sheet Idle --rows 1 --cols 6 --name idle
+slice grid --sheet Talking --rows 2 --cols 6 --name talking
+frame list
+
+# One merged sheet, idle on the first row and talking below it
+merge sprites idle talking --row-per-sprite --columns 6 --padding 4 --name combined
+export png data/processed/combined.png --force
+export frames data/processed/idle --sprite idle --force
+status

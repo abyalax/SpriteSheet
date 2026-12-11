@@ -1,8 +1,6 @@
+"""Module entry point: ``python -m spritesheet`` starts the interactive shell."""
 
-"""Module entry point. Allow ``python -m lstm_autoencoder`` to run the command-line interface."""
-
-
-from lstm_autoencoder.cli import main
+from spritesheet.cli import main
 
 if __name__ == "__main__":
     raise SystemExit(main())

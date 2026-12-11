@@ -1,12 +1,34 @@
 [project]
 name = "spritesheet"
 version = "0.1.0"
-description = "Add your description here"
+description = "Interactive CLI for slicing, merging and exporting sprite sheets"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "prompt-toolkit>=3.0.53",
+]
+
+[project.scripts]
+spritesheet = "spritesheet.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.0,<0.12"]
+build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "pytest>=9.2.0",
     "ruff>=0.17.3",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]

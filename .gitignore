@@ -9,3 +9,11 @@ active/
 
 # Virtual environments
 .venv
+
+# Tool output
+.pytest_cache/
+.ruff_cache/
+artifacts/
+data/processed/*
+!data/processed/.gitkeep
+*.patch
