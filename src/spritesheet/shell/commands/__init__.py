@@ -1,9 +1,9 @@
 """Command definitions. Each module exposes ``register(registry)``."""
 
-from spritesheet.shell.commands import export, frame, merge, sheet, slicing, sprite, system
+from spritesheet.shell.commands import export, frame, merge, render, sheet, slicing, sprite, system
 from spritesheet.shell.registry import Registry
 
-_MODULES = (system, sheet, slicing, sprite, frame, merge, export)
+_MODULES = (system, sheet, slicing, sprite, frame, merge, render, export)
 
 
 def build_registry() -> Registry:

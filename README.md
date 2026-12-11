@@ -49,6 +49,17 @@ list and `exit` to leave. Mistyped commands get a "did you mean" hint.
 
 See [`command/phase1_core.md`](command/phase1_core.md) for a walkthrough.
 
+### Phase 2 commands
+
+| Command | Sub commands |
+| --- | --- |
+| `render` | `show`, `play` |
+
+Opens a Tk window to preview a sheet or play a sprite's frames with a checkerboard or
+solid-colour (for example green screen) backdrop, an FPS slider, and zoom/pan. Needs a
+Python install with Tk support and a display. See
+[`command/phase2_renderer.md`](command/phase2_renderer.md) for a walkthrough.
+
 ### Running without the interactive prompt
 
 The same commands can be scripted:
@@ -77,8 +88,9 @@ src/spritesheet/
 ├── core/         Sheet, Sprite, Frame
 ├── processing/   slicer, merger
 ├── exporters/    png
+├── render/       checkerboard/colour compositor, playback timing, zoom/pan, the Tk window
 ├── shell/        command registry, completer, prompt loop, command definitions
 └── cli.py        entry point
 ```
 
-_Last Updated 11 December 2026_
+_Last Updated 12 December 2026_
