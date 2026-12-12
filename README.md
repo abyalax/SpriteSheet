@@ -60,6 +60,21 @@ solid-colour (for example green screen) backdrop, an FPS slider, and zoom/pan. N
 Python install with Tk support and a display. See
 [`command/phase2_renderer.md`](command/phase2_renderer.md) for a walkthrough.
 
+### Phase 3 commands
+
+| Command | Sub commands |
+| --- | --- |
+| `slice` | `grid`, `auto` |
+| `frame` | `list`, `info`, `extract`, `remove`, `crop`, `reorder` |
+| `atlas` | `pack` |
+| `export` | `png`, `frames`, `gif`, `json`, `atlas` |
+
+`slice auto` finds a grid from empty rows/columns instead of fixed cell sizes;
+`frame crop` trims a frame's transparent border; `atlas pack` tightly packs sprites
+onto one sheet (unlike the uniform-grid `merge`); `export gif`/`export json`/`export
+atlas` add animated GIF export, a JSON metadata sidecar, and a combined PNG+JSON atlas
+export. See [`command/phase3_advanced.md`](command/phase3_advanced.md) for a walkthrough.
+
 ### Running without the interactive prompt
 
 The same commands can be scripted:
@@ -86,8 +101,8 @@ uv run ruff format .
 ```text
 src/spritesheet/
 ├── core/         Sheet, Sprite, Frame
-├── processing/   slicer, merger
-├── exporters/    png
+├── processing/   slicer (grid + auto-detect), merger, crop, atlas (tight packing)
+├── exporters/    png, gif, metadata (JSON)
 ├── render/       checkerboard/colour compositor, playback timing, zoom/pan, the Tk window
 ├── shell/        command registry, completer, prompt loop, command definitions
 └── cli.py        entry point

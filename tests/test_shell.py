@@ -73,8 +73,8 @@ def test_help_flag_prints_usage(registry, session, capsys):
 
 def test_completes_main_commands_and_subcommands(registry, session):
     assert {"sheet", "slice", "sprite"} <= set(complete(registry, session, "s"))
-    assert complete(registry, session, "slice ") == ["grid"]
-    assert set(complete(registry, session, "export ")) == {"png", "frames"}
+    assert complete(registry, session, "slice ") == ["grid", "auto"]
+    assert set(complete(registry, session, "export ")) == {"png", "frames", "gif", "json", "atlas"}
 
 
 def test_completes_flags_and_skips_used_ones(registry, session):

@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import argparse
 
-from spritesheet.processing.slicer import resolve_grid, slice_sheet
+from spritesheet.colors import parse_color
+from spritesheet.processing.slicer import detect_grid, resolve_grid, slice_detected, slice_sheet
 from spritesheet.shell import ui
 from spritesheet.shell.registry import Registry, ShellParser
 from spritesheet.shell.session import Session
@@ -48,3 +49,35 @@ def register(registry: Registry) -> None:
             ui.hint("sheet key", "frame list", "export frames <folder>")
         else:
             ui.hint("frame list", "export frames <folder>")
+
+    def configure_auto(p: ShellParser) -> None:
+        p.add_argument(
+            "--color",
+            default="auto",
+            help="Gutter colour: auto, green, blue, #rrggbb or r,g,b. Default: auto (corners, or alpha).",
+        )
+        p.add_argument(
+            "--tolerance",
+            type=int,
+            default=20,
+            help="Largest per-channel difference still 'empty'. Default 20.",
+        )
+        p.add_argument("--skip-empty", action="store_true", help="Drop cells that are fully transparent.")
+        p.add_argument("--sheet", completion="sheet", help="Sheet to cut. Defaults to the active sheet.")
+        p.add_argument("--name", help="Name for the new sprite. Defaults to the sheet name.")
+
+    @group.add(
+        "auto", "Detect a grid from gutters (empty rows/columns) and cut along it", configure=configure_auto
+    )
+    def auto(session: Session, args: argparse.Namespace) -> None:
+        sheet = session.get_sheet(args.sheet)
+        color = None if args.color == "auto" else parse_color(args.color)
+        detected = detect_grid(sheet, background=color, tolerance=args.tolerance)
+        sprite = slice_detected(sheet, detected, name=args.name, skip_empty=args.skip_empty)
+        replaced = session.put_sprite(sprite)
+        suffix = " (replaced the sprite with that name)" if replaced else ""
+        ui.success(
+            f"Detected a {detected.rows}x{detected.cols} grid in '{sheet.name}' and cut "
+            f"{len(sprite)} frame(s){suffix}"
+        )
+        ui.hint("frame list", "export frames <folder>")

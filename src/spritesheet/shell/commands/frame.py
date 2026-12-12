@@ -1,10 +1,12 @@
-"""``frame``: inspect, pick and reorder the frames of a sprite."""
+"""``frame``: inspect, pick, crop and reorder the frames of a sprite."""
 
 from __future__ import annotations
 
 import argparse
 
+from spritesheet.core.sprite import Sprite
 from spritesheet.errors import FrameError
+from spritesheet.processing.crop import auto_crop_frame
 from spritesheet.shell import ui
 from spritesheet.shell.args import parse_order, parse_selection
 from spritesheet.shell.registry import Registry, ShellParser
@@ -78,6 +80,21 @@ def register(registry: Registry) -> None:
             raise FrameError("That would remove every frame; use 'sprite drop' to delete the sprite instead.")
         session.sprites[sprite.name] = sprite.without(indices)
         ui.success(f"Removed {len(indices)} frame(s); {len(session.sprites[sprite.name])} left.")
+
+    def configure_crop(p: ShellParser) -> None:
+        p.add_argument("selection", nargs="?", default="all", help="Frames to crop: all, 3, 0,2 or 1-4.")
+        p.add_argument("--padding", type=int, default=0, help="Transparent border to keep in px. Default 0.")
+        _sprite_option(p)
+
+    @group.add("crop", "Trim the transparent border around frames", configure=configure_crop)
+    def crop(session: Session, args: argparse.Namespace) -> None:
+        sprite = session.get_sprite(args.sprite)
+        indices = parse_selection(args.selection, len(sprite))
+        frames = list(sprite.frames)
+        for index in indices:
+            frames[index] = auto_crop_frame(frames[index], padding=args.padding)
+        session.sprites[sprite.name] = Sprite(sprite.name, frames, sprite.source)
+        ui.success(f"Cropped {len(indices)} frame(s) in '{sprite.name}'.")
 
     def configure_reorder(p: ShellParser) -> None:
         p.add_argument("order", help="New order: reverse, or every frame once like 2,0,1.")
