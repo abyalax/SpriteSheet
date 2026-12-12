@@ -65,12 +65,13 @@ Python install with Tk support and a display. See
 | Command | Sub commands |
 | --- | --- |
 | `slice` | `grid`, `auto` |
-| `frame` | `list`, `info`, `extract`, `remove`, `crop`, `reorder` |
+| `frame` | `list`, `info`, `extract`, `remove`, `crop`, `align`, `reorder` |
 | `atlas` | `pack` |
 | `export` | `png`, `frames`, `gif`, `json`, `atlas` |
 
 `slice auto` finds a grid from empty rows/columns instead of fixed cell sizes;
-`frame crop` trims a frame's transparent border; `atlas pack` tightly packs sprites
+`frame crop` trims a frame's transparent border; `frame align` centres the art of every
+frame on one canvas so the animation does not jitter; `atlas pack` tightly packs sprites
 onto one sheet (unlike the uniform-grid `merge`); `export gif`/`export json`/`export
 atlas` add animated GIF export, a JSON metadata sidecar, and a combined PNG+JSON atlas
 export. See [`command/phase3_advanced.md`](command/phase3_advanced.md) for a walkthrough.

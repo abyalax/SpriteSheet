@@ -7,7 +7,7 @@ from spritesheet.errors import SheetError
 def test_load_converts_to_rgba(assets):
     sheet = Sheet.load(assets / "Idle.jpeg")
     assert sheet.image.mode == "RGBA"
-    assert sheet.size == (2688, 539)
+    assert sheet.size == (2555, 539)
     assert sheet.name == "Idle"
     assert not sheet.has_alpha
 

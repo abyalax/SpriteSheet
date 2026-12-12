@@ -35,6 +35,45 @@ Trims the transparent border around each selected frame down to its content's bo
 box (optionally keeping a few pixels of padding). Useful after a plain grid slice, to
 remove the empty margin uniform cells inevitably leave around smaller art.
 
+Each frame is trimmed on its own, so frames can end up with different sizes and the art
+loses its common position. For an animation, follow it with `frame align` (below), or use
+`frame align` instead of `frame crop`.
+
+### Aligning off-centre frames (smooth playback)
+
+Frames often hold their art at different places: cells that do not divide the sheet
+evenly, poses drawn a little off-centre, or auto-detected cells of slightly different
+sizes. A player draws every frame from the same top-left corner, so each difference shows
+up as shaking. `frame align` moves the art of every frame onto one common canvas:
+
+```text
+sheet load assets/Idle.jpeg
+sheet key                          # alignment needs real transparency
+slice auto --name idle             # or: slice grid --rows 1 --cols 6
+frame align --sprite idle          # replace the sprite with the aligned one
+frame align --sprite idle --anchor bottom --padding 2 --name idle_steady
+render play --sprite idle_steady
+```
+
+The command prints how far the art moved from frame to frame before and after, for
+example `95px across, 0px down -> 0.5px across, 0px down`.
+
+* `--anchor center` (default) puts the middle of every frame's art in the middle of the
+  canvas. `--anchor bottom` centres it sideways and lines the bottom edges up, which keeps
+  a standing character's feet planted.
+* The canvas is as large as the biggest art plus `--padding`. Pixels are moved, never
+  resampled, so pixel art stays sharp; when sizes differ by an odd number of pixels the art
+  is half a pixel off the exact middle.
+* `--threshold` (default 16) is the alpha up to which a pixel counts as empty, so the faint
+  fringe left by colour keying does not shift the measured edges.
+* The sheet needs an alpha channel, otherwise there is no way to tell art from background;
+  `frame align` stops with a hint to run `sheet key` first.
+* Centring removes motion of the whole body inside the frame (a bob or a sway). That is
+  what you want when the offset is an artefact of the sheet, but not for a deliberate
+  jump or walk cycle: use `--anchor bottom` for those, or skip alignment.
+* Aligned frames no longer match a single rectangle of the source sheet, so their `box`
+  is cleared (`export json` then reports them from 0,0).
+
 ## 3. GIF export
 
 ```text

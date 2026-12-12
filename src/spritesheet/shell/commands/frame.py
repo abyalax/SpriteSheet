@@ -6,6 +6,7 @@ import argparse
 
 from spritesheet.core.sprite import Sprite
 from spritesheet.errors import FrameError
+from spritesheet.processing.align import ANCHORS, DEFAULT_THRESHOLD, align_sprite
 from spritesheet.processing.crop import auto_crop_frame
 from spritesheet.shell import ui
 from spritesheet.shell.args import parse_order, parse_selection
@@ -95,6 +96,46 @@ def register(registry: Registry) -> None:
             frames[index] = auto_crop_frame(frames[index], padding=args.padding)
         session.sprites[sprite.name] = Sprite(sprite.name, frames, sprite.source)
         ui.success(f"Cropped {len(indices)} frame(s) in '{sprite.name}'.")
+
+    def configure_align(p: ShellParser) -> None:
+        p.add_argument(
+            "--anchor",
+            choices=ANCHORS,
+            default="center",
+            help="center: art centred. bottom: centred sideways, bottoms lined up (feet). Default center.",
+        )
+        p.add_argument("--padding", type=int, default=0, help="Transparent border to keep in px. Default 0.")
+        p.add_argument(
+            "--threshold",
+            type=int,
+            default=DEFAULT_THRESHOLD,
+            help=f"Alpha up to this counts as empty, 0-254. Default {DEFAULT_THRESHOLD}.",
+        )
+        p.add_argument("--name", help="Store the result as a new sprite instead of replacing this one.")
+        _sprite_option(p)
+
+    @group.add(
+        "align", "Centre the art of every frame so the animation does not jitter", configure=configure_align
+    )
+    def align(session: Session, args: argparse.Namespace) -> None:
+        sprite = session.get_sprite(args.sprite)
+        result = align_sprite(sprite, anchor=args.anchor, padding=args.padding, threshold=args.threshold)
+        if args.name:
+            result.sprite.name = args.name
+            session.put_sprite(result.sprite)
+        else:
+            session.sprites[sprite.name] = result.sprite
+        width, height = result.size
+        before_x, before_y = result.drift_before
+        after_x, after_y = result.drift_after
+        ui.success(
+            f"Aligned {len(sprite)} frame(s) of '{sprite.name}' on a {width}x{height}px canvas "
+            f"(anchor: {args.anchor})."
+        )
+        ui.info(
+            f"Shift of the art from frame to frame: {before_x:g}px across, {before_y:g}px down  ->  "
+            f"{after_x:g}px across, {after_y:g}px down."
+        )
 
     def configure_reorder(p: ShellParser) -> None:
         p.add_argument("order", help="New order: reverse, or every frame once like 2,0,1.")
