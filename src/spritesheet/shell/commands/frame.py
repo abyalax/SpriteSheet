@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import FrameError
+from spritesheet.shell.errors import FrameError
 from spritesheet.processing.align import ANCHORS, DEFAULT_THRESHOLD, align_sprite
 from spritesheet.processing.crop import auto_crop_frame
 from spritesheet.shell import ui

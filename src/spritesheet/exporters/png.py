@@ -7,7 +7,7 @@ from pathlib import Path
 
 from spritesheet.core.sheet import Sheet
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import ExportError
+from spritesheet.shell.errors import ExportError
 
 DEFAULT_FRAME_PATTERN = "{name}_{index:03d}.png"
 

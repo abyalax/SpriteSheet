@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from PIL import Image
 
-from spritesheet.colors import RGB
+from spritesheet.shell.colors import RGB
 
 DEFAULT_CHECKER_SIZE = 8
 #: Neutral grey checker, close to what most image editors use.

@@ -2,7 +2,7 @@ import pytest
 
 from spritesheet.core.frame import Frame
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import SpriteSheetError
+from spritesheet.shell.errors import SpriteSheetError
 from spritesheet.render.playback import Playback
 
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from spritesheet.core.frame import Frame
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import FrameError
+from spritesheet.shell.errors import FrameError
 
 
 def auto_crop_frame(frame: Frame, *, padding: int = 0) -> Frame:

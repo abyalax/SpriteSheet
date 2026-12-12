@@ -12,9 +12,9 @@ from pathlib import Path
 
 from PIL import Image
 
-from spritesheet.colors import RGB
+from spritesheet.shell.colors import RGB
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import ExportError
+from spritesheet.shell.errors import ExportError
 
 #: Alpha values at or above this stay opaque; below it, the pixel is fully see-through.
 ALPHA_THRESHOLD = 128

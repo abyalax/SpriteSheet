@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from spritesheet.colors import parse_color
+from spritesheet.shell.colors import parse_color
 from spritesheet.exporters.gif import export_sprite_gif
 from spritesheet.exporters.metadata import export_metadata_json
 from spritesheet.exporters.png import DEFAULT_FRAME_PATTERN, export_frames_png, export_sheet_png

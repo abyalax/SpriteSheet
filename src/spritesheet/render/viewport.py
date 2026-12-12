@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from spritesheet.errors import SpriteSheetError
+from spritesheet.shell.errors import SpriteSheetError
 
 
 @dataclass

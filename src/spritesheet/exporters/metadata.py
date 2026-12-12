@@ -9,7 +9,7 @@ from typing import Any
 
 from spritesheet.core.sheet import Sheet
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import ExportError
+from spritesheet.shell.errors import ExportError
 
 
 def export_metadata_json(

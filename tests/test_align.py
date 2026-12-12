@@ -3,7 +3,7 @@ from PIL import Image
 
 from spritesheet.core.frame import Frame
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import FrameError
+from spritesheet.shell.errors import FrameError
 from spritesheet.processing.align import align_sprite, content_box, content_drift
 from spritesheet.shell.commands import build_registry
 from spritesheet.shell.session import Session

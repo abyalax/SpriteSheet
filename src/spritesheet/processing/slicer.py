@@ -6,11 +6,11 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from spritesheet.colors import RGB
+from spritesheet.shell.colors import RGB
 from spritesheet.core.frame import Box, Frame
 from spritesheet.core.sheet import Sheet
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import SliceError
+from spritesheet.shell.errors import SliceError
 
 
 @dataclass(frozen=True)

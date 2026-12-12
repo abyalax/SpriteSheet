@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from PIL import ImageColor
 
-from spritesheet.errors import SpriteSheetError
+from spritesheet.shell.errors import SpriteSheetError
 
 type RGB = tuple[int, int, int]
 type RGBA = tuple[int, int, int, int]

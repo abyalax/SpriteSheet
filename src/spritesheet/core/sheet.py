@@ -8,8 +8,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, UnidentifiedImageError
 
-from spritesheet.colors import RGB
-from spritesheet.errors import SheetError
+from spritesheet.shell.colors import RGB
+from spritesheet.shell.errors import SheetError
 
 SUPPORTED_EXTENSIONS = frozenset({".png", ".jpg", ".jpeg", ".bmp", ".gif", ".webp", ".tga", ".tif", ".tiff"})
 

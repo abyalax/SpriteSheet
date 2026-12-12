@@ -3,7 +3,7 @@ from PIL import Image
 
 from spritesheet.core.frame import Frame
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import FrameError
+from spritesheet.shell.errors import FrameError
 from spritesheet.processing.crop import auto_crop_frame, auto_crop_sprite
 
 

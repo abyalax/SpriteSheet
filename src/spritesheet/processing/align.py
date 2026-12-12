@@ -19,7 +19,7 @@ from PIL import Image
 
 from spritesheet.core.frame import Box, Frame
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import FrameError
+from spritesheet.shell.errors import FrameError
 
 type Anchor = Literal["center", "bottom"]
 ANCHORS: tuple[Anchor, ...] = ("center", "bottom")

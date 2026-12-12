@@ -9,11 +9,11 @@ from typing import Literal
 
 from PIL import Image
 
-from spritesheet.colors import RGBA
+from spritesheet.shell.colors import RGBA
 from spritesheet.core.frame import Frame
 from spritesheet.core.sheet import Sheet
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import MergeError
+from spritesheet.shell.errors import MergeError
 
 type Align = Literal["center", "top-left", "bottom-center"]
 ALIGNMENTS: tuple[Align, ...] = ("center", "top-left", "bottom-center")

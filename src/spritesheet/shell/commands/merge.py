@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 
-from spritesheet.colors import parse_color
+from spritesheet.shell.colors import parse_color
 from spritesheet.processing.merger import ALIGNMENTS, merge_sprites
 from spritesheet.shell import ui
 from spritesheet.shell.registry import Registry, ShellParser

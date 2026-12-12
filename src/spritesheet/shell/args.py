@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from spritesheet.errors import FrameError
+from spritesheet.shell.errors import FrameError
 
 
 def parse_selection(spec: str, count: int) -> list[int]:

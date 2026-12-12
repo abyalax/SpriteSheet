@@ -3,7 +3,7 @@ from PIL import Image
 
 from spritesheet.core.frame import Frame
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import FrameError
+from spritesheet.shell.errors import FrameError
 from spritesheet.shell.args import parse_order, parse_selection
 
 

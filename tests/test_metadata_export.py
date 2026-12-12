@@ -6,7 +6,7 @@ from PIL import Image
 from spritesheet.core.frame import Frame
 from spritesheet.core.sheet import Sheet
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import ExportError
+from spritesheet.shell.errors import ExportError
 from spritesheet.exporters.metadata import export_metadata_json
 
 

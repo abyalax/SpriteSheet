@@ -7,7 +7,7 @@ from difflib import get_close_matches
 
 from spritesheet.core.sheet import Sheet
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import SpriteSheetError
+from spritesheet.shell.errors import SpriteSheetError
 
 
 @dataclass

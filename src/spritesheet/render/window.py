@@ -12,9 +12,9 @@ import time
 
 from PIL import Image
 
-from spritesheet.colors import RGB, parse_color
+from spritesheet.shell.colors import RGB, parse_color
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import SpriteSheetError
+from spritesheet.shell.errors import SpriteSheetError
 from spritesheet.render.compositor import composite
 from spritesheet.render.playback import Playback
 from spritesheet.render.viewport import Viewport

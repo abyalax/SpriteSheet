@@ -3,7 +3,7 @@ from PIL import Image, ImageSequence
 
 from spritesheet.core.frame import Frame
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import ExportError
+from spritesheet.shell.errors import ExportError
 from spritesheet.exporters.gif import export_sprite_gif
 
 

@@ -2,7 +2,7 @@ import pytest
 from PIL import Image
 
 from spritesheet.core.sheet import Sheet
-from spritesheet.errors import SliceError
+from spritesheet.shell.errors import SliceError
 from spritesheet.processing.slicer import GridSpec, detect_grid, resolve_grid, slice_detected, slice_sheet
 
 

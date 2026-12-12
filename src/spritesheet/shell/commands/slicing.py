@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 
-from spritesheet.colors import parse_color
+from spritesheet.shell.colors import parse_color
 from spritesheet.processing.slicer import detect_grid, resolve_grid, slice_detected, slice_sheet
 from spritesheet.shell import ui
 from spritesheet.shell.registry import Registry, ShellParser

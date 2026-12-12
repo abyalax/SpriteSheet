@@ -3,7 +3,7 @@ from PIL import Image
 
 from spritesheet.core.frame import Frame
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import MergeError
+from spritesheet.shell.errors import MergeError
 from spritesheet.processing.merger import merge_sprites
 from spritesheet.processing.slicer import resolve_grid, slice_sheet
 

@@ -1,7 +1,7 @@
 import pytest
 
 from spritesheet.core.sheet import Sheet
-from spritesheet.errors import SheetError
+from spritesheet.shell.errors import SheetError
 
 
 def test_load_converts_to_rgba(assets):

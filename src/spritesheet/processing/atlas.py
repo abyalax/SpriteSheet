@@ -10,11 +10,11 @@ from dataclasses import dataclass
 
 from PIL import Image
 
-from spritesheet.colors import RGBA
+from spritesheet.shell.colors import RGBA
 from spritesheet.core.frame import Frame
 from spritesheet.core.sheet import Sheet
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import MergeError
+from spritesheet.shell.errors import MergeError
 from spritesheet.processing.crop import auto_crop_frame
 
 

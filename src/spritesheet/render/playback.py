@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 
 from spritesheet.core.frame import Frame
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import SpriteSheetError
+from spritesheet.shell.errors import SpriteSheetError
 
 
 @dataclass

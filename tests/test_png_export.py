@@ -2,7 +2,7 @@ import pytest
 from PIL import Image
 
 from spritesheet.core.sprite import Sprite
-from spritesheet.errors import ExportError
+from spritesheet.shell.errors import ExportError
 from spritesheet.exporters.png import export_frames_png, export_sheet_png
 from spritesheet.processing.slicer import resolve_grid, slice_sheet
 

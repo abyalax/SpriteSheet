@@ -6,7 +6,7 @@ from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass, field
 
 from spritesheet.core.frame import Frame
-from spritesheet.errors import FrameError
+from spritesheet.shell.errors import FrameError
 
 
 @dataclass(eq=False)

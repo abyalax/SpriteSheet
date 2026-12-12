@@ -1,6 +1,6 @@
 import pytest
 
-from spritesheet.errors import SpriteSheetError
+from spritesheet.shell.errors import SpriteSheetError
 from spritesheet.render.viewport import Viewport
 
 
